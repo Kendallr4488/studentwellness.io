@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrive in College</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 5%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+nav h3 {
+    color: #8ee3b0;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #8ee3b0;
+}
+
+/* PARALLAX */
+.parallax {
+    min-height: 600px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.parallax h1,
+.parallax h2 {
+    background: rgba(0,0,0,0.75);
+    padding: 20px 35px;
+    letter-spacing: 3px;
+    border: 1px solid white;
+}
+
+.parallax h1 {
+    font-size: clamp(35px, 6vw, 65px);
+}
+
+.parallax h2 {
+    font-size: clamp(25px, 4vw, 42px);
+}
+
+/* BACKGROUND IMAGES */
+.hero {
+    min-height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=85");
+}
+
+.motivation {
+    background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1920&q=85");
+}
+
+.study {
+    background-image: url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=85");
+}
+
+.nutrition {
+    background-image: url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1920&q=85");
+}
+
+.brain {
+    background-image: url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1920&q=85");
+}
+
+.routine {
+    background-image: url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1920&q=85");
+}
+
+/* CONTENT */
+.content {
+    padding: 75px 10%;
+    background: #151a19;
+    text-align: center;
+}
+
+.content h2 {
+    color: #8ee3b0;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.content > p {
+    max-width: 900px;
+    margin: auto;
+    color: #ccc;
+    font-size: 17px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.card {
+    background: #222b28;
+    padding: 28px;
+    border-radius: 10px;
+    border-bottom: 4px solid #8ee3b0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: #293832;
+}
+
+.card h3 {
+    color: #8ee3b0;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+    font-size: 15px;
+}
+
+.emoji {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* SCHEDULE */
+.schedule {
+    max-width: 750px;
+    margin: 35px auto 0;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.schedule th,
+.schedule td {
+    padding: 15px;
+    border: 1px solid #45544c;
+    text-align: left;
+}
+
+.schedule th {
+    background: #263d32;
+    color: #8ee3b0;
+}
+
+.schedule tr:nth-child(even) {
+    background: #202925;
+}
+
+/* FINAL MESSAGE */
+.final {
+    background: #8ee3b0;
+    color: #14221a;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.final h2 {
+    font-size: clamp(28px,5vw,45px);
+    margin-bottom: 15px;
+}
+
+.final p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+/* FOOTER */
+footer {
+    background: #080b09;
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+    nav {
+        position: absolute;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 11px;
+    }
+
+    .parallax {
+        min-height: 400px;
+        background-attachment: scroll;
+    }
+
+    .hero {
+        min-height: 100vh;
+    }
+
+    .content {
+        padding: 50px 7%;
+    }
+
+    .schedule th,
+    .schedule td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <h3>THRIVE.</h3>
+    <div>
+        <a href="#motivation">Motivation</a>
+        <a href="#study">Study</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#brain">Brain Health</a>
+        <a href="#routine">Routine</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="parallax hero">
+    <div>
+        <h1>THRIVE IN COLLEGE</h1>
+        <p style="margin-top:20px;font-size:20px;">
+            Study smarter. Live healthier. Become your best self.
+        </p>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="content">
+    <h2>Your College Wellness Journey Starts Here</h2>
+    <p>
+        College is an exciting journey filled with opportunities,
+        challenges, deadlines, exams, and personal growth.
+        Balancing academics and personal well-being can sometimes
+        feel overwhelming.
+
+        The secret to success isn't simply studying harder.
+        It's creating healthy habits that support your body,
+        mind, and motivation.
+
+        Explore practical ways to improve your academic performance,
+        maintain your energy, and take care of your mental health.
+    </p>
+</section>
+
+<!-- MOTIVATION -->
+<section class="parallax motivation" id="motivation">
+    <h2>STAY MOTIVATED</h2>
+</section>
+
+<section class="content">
+    <h2>How to Stay Motivated as a College Student</h2>
+    <p>
+        Motivation doesn't always come naturally.
+        Building consistency is more important than waiting for inspiration.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🎯</div>
+            <h3>Set Small Goals</h3>
+            <p>Break large assignments into smaller tasks. Set realistic daily goals and celebrate completing them.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📅</div>
+            <h3>Plan Your Week</h3>
+            <p>Use a planner or calendar to organize classes, assignments, exams, and personal activities.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏆</div>
+            <h3>Celebrate Progress</h3>
+            <p>Reward yourself after completing difficult tasks. Recognizing small accomplishments builds positive habits.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🤝</div>
+            <h3>Find Your Community</h3>
+            <p>Connect with classmates, join clubs, and form study groups to stay supported and accountable.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📵</div>
+            <h3>Limit Distractions</h3>
+            <p>Silence notifications and put your phone away during focused study sessions.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💚</div>
+            <h3>Avoid Burnout</h3>
+            <p>Take breaks, maintain hobbies, and remember that rest is an important part of productivity.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- STUDY -->
+<section class="parallax study" id="study">
+    <h2>STUDY SMARTER</h2>
+</section>
+
+<section class="content">
+    <h2>Effective Study Techniques</h2>
+    <p>
+        Studying for hours doesn't necessarily mean learning effectively.
+        Use techniques that help you understand and remember information.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🧠</div>
+            <h3>Active Recall</h3>
+            <p>Close your textbook and try remembering what you learned. Use flashcards and practice questions.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🔁</div>
+            <h3>Spaced Repetition</h3>
+            <p>Review information over several days instead of cramming the night before an exam.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⏱️</div>
+            <h3>Pomodoro Technique</h3>
+            <p>Study for 25 minutes followed by a 5-minute break. After four sessions, take a longer break.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>Organize Your Notes</h3>
+            <p>Use headings, bullet points, diagrams, and summaries to organize important information.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">👥</div>
+            <h3>Teach Someone Else</h3>
+            <p>Explain difficult concepts to a friend. Teaching helps reveal gaps in your understanding.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📚</div>
+            <h3>Practice Consistently</h3>
+            <p>Complete practice problems and sample exams to prepare for assessments.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- NUTRITION -->
+<section class="parallax nutrition" id="nutrition">
+    <h2>FUEL YOUR BODY</h2>
+</section>
+
+<section class="content">
+    <h2>Nutrition Tips for College Students</h2>
+    <p>
+        Your brain and body need energy to function.
+        Eating balanced meals and drinking enough water
+        can help support your energy and concentration.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🥑</div>
+            <h3>Healthy Fats</h3>
+            <p>Include avocados, walnuts, almonds, olive oil, and seeds for healthy fats and important nutrients.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🥦</div>
+            <h3>Eat Your Vegetables</h3>
+            <p>Add leafy greens, broccoli, carrots, and colorful vegetables for fiber, vitamins, and minerals.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💧</div>
+            <h3>Stay Hydrated</h3>
+            <p>Keep a reusable water bottle with you and drink regularly throughout the day.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍳</div>
+            <h3>Eat Balanced Meals</h3>
+            <p>Combine protein, whole grains, fruits, vegetables, and healthy fats in your meals.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍌</div>
+            <h3>Choose Smart Snacks</h3>
+            <p>Keep convenient snacks available such as bananas, yogurt, nuts, and whole-grain crackers.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🥗</div>
+            <h3>Plan Ahead</h3>
+            <p>Meal prep when possible to save money and avoid skipping meals during busy weeks.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- COGNITIVE HEALTH -->
+<section class="parallax brain" id="brain">
+    <h2>PROTECT YOUR MIND</h2>
+</section>
+
+<section class="content">
+    <h2>Improve Your Cognitive Health</h2>
+    <p>
+        Cognitive health involves memory, attention, learning,
+        reasoning, and problem-solving. Healthy daily habits
+        can support brain function and overall well-being.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">😴</div>
+            <h3>Prioritize Sleep</h3>
+            <p>Aim for 7–9 hours of sleep each night. Consistent sleep supports memory and concentration.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏃</div>
+            <h3>Exercise Regularly</h3>
+            <p>Walk, cycle, dance, or participate in physical activity to support physical and brain health.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🧘</div>
+            <h3>Manage Stress</h3>
+            <p>Practice meditation, deep breathing, journaling, or mindfulness to manage stress.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📖</div>
+            <h3>Keep Learning</h3>
+            <p>Read books, learn new skills, solve puzzles, and explore interests outside your major.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌳</div>
+            <h3>Take Mental Breaks</h3>
+            <p>Step outside, stretch, listen to music, or spend time away from screens.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">👨‍👩‍👧</div>
+            <h3>Stay Connected</h3>
+            <p>Maintain friendships and spend time with loved ones. Healthy relationships support emotional well-being.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ROUTINE -->
+<section class="parallax routine" id="routine">
+    <h2>BUILD YOUR ROUTINE</h2>
+</section>
+
+<section class="content">
+    <h2>A Balanced College Student Routine</h2>
+    <p>
+        A consistent daily routine can help you balance studying,
+        nutrition, exercise, and relaxation.
+    </p>
+
+    <table class="schedule">
+        <tr>
+            <th>Time</th>
+            <th>Activity</th>
+        </tr>
+        <tr>
+            <td>7:00 AM</td>
+            <td>Wake up, hydrate, and stretch</td>
+        </tr>
+        <tr>
+            <td>7:30 AM</td>
+            <td>Eat a nutritious breakfast</td>
+        </tr>
+        <tr>
+            <td>8:00 AM</td>
+            <td>Attend classes and take notes</td>
+        </tr>
+        <tr>
+            <td>12:00 PM</td>
+            <td>Eat lunch and take a mental break</td>
+        </tr>
+        <tr>
+            <td>1:00 PM</td>
+            <td>Study using active recall and practice</td>
+        </tr>
+        <tr>
+            <td>3:00 PM</td>
+            <td>Exercise or go for a walk</td>
+        </tr>
+        <tr>
+            <td>5:00 PM</td>
+            <td>Complete assignments and review notes</td>
+        </tr>
+        <tr>
+            <td>7:00 PM</td>
+            <td>Eat dinner and relax</td>
+        </tr>
+        <tr>
+            <td>9:00 PM</td>
+            <td>Prepare for tomorrow and wind down</td>
+        </tr>
+        <tr>
+            <td>10:30 PM</td>
+            <td>Go to sleep</td>
+        </tr>
+    </table>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section class="final">
+    <h2>YOUR FUTURE SELF WILL THANK YOU.</h2>
+    <p>
+        You don't have to be perfect every day.
+        Progress comes from small, consistent actions.
+        Take care of your body, challenge your mind,
+        believe in yourself, and remember that your
+        college journey is about more than grades.
+
+        <br><br>
+
+        <strong>Study smart. Eat well. Rest. Repeat.</strong>
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>THRIVE IN COLLEGE | Student Wellness & Success</p>
+    <p>Building healthier habits, one day at a time.</p>
+</footer>
+
+</body>
+</html>
